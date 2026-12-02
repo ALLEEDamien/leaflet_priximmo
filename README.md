@@ -1,5 +1,17 @@
 # Prix immobiliers en France
 
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=flat&logo=leaflet)
+![MapLibre GL](https://img.shields.io/badge/MapLibre%20GL-4.7-396CB2?style=flat&logo=maplibre)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat&logo=tailwindcss)
+![Data](https://img.shields.io/badge/Data-DVF%20%C2%B7%20data.gouv.fr-0055A4?style=flat)
+![Tests](https://img.shields.io/badge/Tests-Node%20test%20runner-5FA04E?style=flat&logo=nodedotjs)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/D%C3%A9ploy%C3%A9%20sur-GitHub%20Pages-222222?style=flat&logo=githubpages)
+
+[![Tests](https://github.com/ALLEEDamien/leaflet_priximmo/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/ALLEEDamien/leaflet_priximmo/actions/workflows/tests.yml)
+[![Sources de données](https://github.com/ALLEEDamien/leaflet_priximmo/actions/workflows/contract.yml/badge.svg?branch=master)](https://github.com/ALLEEDamien/leaflet_priximmo/actions/workflows/contract.yml)
+
 Carte interactive des prix de l'immobilier au m² en France, des départements jusqu'aux communes, construite avec **Leaflet** à partir de données ouvertes de l'État.
 
 Cliquez sur un département pour colorer ses communes, filtrez par type de bien, consultez le classement des communes les plus ou moins chères, puis ouvrez la fiche détaillée d'une commune avec ses graphiques.
