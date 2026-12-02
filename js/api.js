@@ -6,10 +6,13 @@ import { norm } from './utils.js';
 // ---- Contours ----
 export const fetchDepartmentsGeo = () => cachedJson(DEPARTMENTS_GEOJSON_URL);
 
-export function fetchCommunesGeo(code, nom) {
+// Adresse du fichier de contours des communes d'un département : .../33-gironde/communes-33-gironde.geojson
+export function communesUrl(code, nom) {
   const dir = code + '-' + norm(nom).replace(/[^a-z0-9]+/g, '-');
-  return cachedJson(`${COMMUNES_GEOJSON_BASE}${dir}/communes-${dir}.geojson`);
+  return `${COMMUNES_GEOJSON_BASE}${dir}/communes-${dir}.geojson`;
 }
+
+export const fetchCommunesGeo = (code, nom) => cachedJson(communesUrl(code, nom));
 
 // ---- Prix ----
 // Prix médians { code: €/m² } de la colonne donnée pour un filtre donné, toutes pages récupérées en parallèle

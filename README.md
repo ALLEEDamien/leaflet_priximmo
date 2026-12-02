@@ -56,6 +56,35 @@ npm run build      # compilation unique
 npm run watch      # recompilation à chaque sauvegarde
 ```
 
+## Tests
+
+Les tests utilisent le lanceur intégré à Node (`node:test`), sans dépendance supplémentaire. Node 22 ou plus récent est recommandé.
+
+```bash
+npm test                # tests unitaires (sans réseau, quelques secondes)
+npm run test:contract   # vérifie que les vraies sources de données ont toujours la forme attendue
+```
+
+**Tests unitaires** (`tests/*.test.mjs`) :
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `colors` | échelles de couleurs : quantiles pour les départements ; bas à 1 000 €/m² et haut = moyenne du top 5 moins 50 pour les communes ; cas limites (aucune donnée, un seul prix, prix tous sous 1 000 €) ; seuils finissant par 0 |
+| `rank` | rang d'une commune : seuil de 10 ventes, rang depuis le haut et le bas, égalités, petits départements |
+| `api` | adresses des contours (accents, Corse, DOM), intervalles de codes INSEE, pagination, colonnes demandées, erreurs HTTP (réseau simulé) |
+| `cache` | cache navigateur : durée de vie de 30 jours, repli sans Cache API, vidage au redémarrage de `server.py` seulement en local (navigateur simulé) |
+| `config` | cohérence des noms de colonnes de chaque type de bien et des paramètres |
+| `stats` | alignement des mois, médianes aberrantes ignorées, tendance sur 12 mois, écart avec le département |
+| `charts` | graduations des axes (pas entier pour les compteurs), libellés de mois |
+| `utils` | format des nombres, échappement du HTML, normalisation des accents |
+
+**Tests de contrat** (`tests/contract/`) : appellent les vraies sources (data.gouv.fr, contours GeoJSON, fond de carte) et vérifient qu'elles ont toujours les colonnes, les formats et les fichiers attendus par le code. Une source qui change sans prévenir casserait le site sans erreur visible.
+
+**GitHub Actions** :
+- `tests.yml` lance les tests unitaires sur chaque pull request et chaque push hors `master`.
+- `pages.yml` lance les mêmes tests avant chaque déploiement : le site n'est publié que s'ils passent.
+- `contract.yml` lance les tests de contrat chaque lundi, et à la demande depuis l'onglet Actions.
+
 ## Déploiement sur GitHub Pages
 
 Le site est statique : il se publie tel quel. Le workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) compile le CSS puis déploie `index.html`, `css/` et `js/` à chaque push sur `master`.
@@ -71,7 +100,8 @@ index.html           structure de la page
 server.py            serveur local (fichiers statiques + identifiant de session)
 css/input.css        styles Tailwind (source)
 css/style.css        CSS compilé
-.github/workflows/   déploiement sur GitHub Pages
+.github/workflows/   tests, déploiement sur GitHub Pages, vérification des sources
+tests/               tests unitaires (Node) et tests de contrat (vraies API)
 js/
   main.js            point d'entrée, assemble les modules
   config.js          URLs des sources, types de bien, paramètres du cache
@@ -84,7 +114,9 @@ js/
   choropleth.js      couches des départements et des communes
   searchbar.js       barre de recherche
   filters.js         filtre par type de bien
-  ranking.js         classement des communes
+  ranking.js         fenêtre du classement des communes
+  rank.js            rang d'une commune dans le classement (calcul pur)
+  stats.js           calculs statistiques purs (tendance, écarts, mois)
   panel.js           panneau d'une commune
   detail.js          fenêtre de détail d'une commune
   charts.js          graphiques SVG

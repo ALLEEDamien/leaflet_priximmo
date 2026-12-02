@@ -6,7 +6,8 @@ import { initDetail, openDetail } from './detail.js';
 import { initFilters } from './filters.js';
 import { initMap } from './map.js';
 import { initPanel, refreshPanel, showCommune } from './panel.js';
-import { hideRanking, initRanking, rankOf, showRanking } from './ranking.js';
+import { rankOf } from './rank.js';
+import { hideRanking, initRanking, showRanking } from './ranking.js';
 import { initSearchbar } from './searchbar.js';
 import { addPrices, addSales, currentType, filter, resetPrices, setCommuneScale, setDepartmentScale } from './store.js';
 

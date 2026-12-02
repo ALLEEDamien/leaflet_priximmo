@@ -3,6 +3,7 @@
 import { fetchMonthly, fetchTerritoryDetails } from './api.js';
 import { barChart, hBarChart, lineChart, monthLabelLong } from './charts.js';
 import { MIN_PLAUSIBLE_PRICE, PROPERTY_TYPES } from './config.js';
+import { align, sumLast, trendPercent, vsPercent } from './stats.js';
 import { filter } from './store.js';
 import { esc, fmt } from './utils.js';
 
@@ -22,7 +23,6 @@ let state = null; // { commune, dep, typeId, data }
 
 const DASH = '<span class="text-slate-300">—</span>';
 const pct = v => `${v > 0 ? '+' : ''}${v.toFixed(1).replace('.', ',')} %`;
-const mean = arr => arr.reduce((s, v) => s + v, 0) / arr.length;
 
 export function initDetail() {
   dialog.addEventListener('click', e => {
@@ -82,15 +82,6 @@ export async function openDetail(commune, dep) {
   }
 }
 
-// Valeurs d'une colonne mensuelle alignées sur la liste de mois (null si le mois manque)
-const align = (months, rows, column, min = -Infinity) => {
-  const byMonth = new Map(rows.map(r => [r.annee_mois, r[column]]));
-  return months.map(m => {
-    const v = byMonth.get(m) ?? null;
-    return v != null && v >= min ? v : null;
-  });
-};
-
 function stat(label, value, hint) {
   return `<div class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-hint">${hint}</div></div>`;
 }
@@ -114,11 +105,9 @@ function compute() {
 function render() {
   const c = compute();
   const { cw } = state.data;
-  const last = c.cPrice.slice(-TREND_MONTHS).filter(v => v != null);
-  const prev = c.cPrice.slice(-2 * TREND_MONTHS, -TREND_MONTHS).filter(v => v != null);
-  const trend = last.length >= 3 && prev.length >= 3 ? (mean(last) / mean(prev) - 1) * 100 : null;
-  const sales12 = c.cSales.slice(-TREND_MONTHS).reduce((s, v) => s + (v ?? 0), 0);
-  const vsDep = c.price != null && c.depPrice ? (c.price / c.depPrice - 1) * 100 : null;
+  const trend = trendPercent(c.cPrice, TREND_MONTHS);
+  const sales12 = sumLast(c.cSales, TREND_MONTHS);
+  const vsDep = vsPercent(c.price, c.depPrice);
   const period = c.months.length ? `${monthLabelLong(c.months[0])} – ${monthLabelLong(c.months.at(-1))}` : '';
 
   if (!cw) {

@@ -20,7 +20,7 @@ export const monthLabelLong = ym => {
 };
 
 // Graduations « rondes » couvrant [min, max]
-function niceScale(min, max, ticks = 4, integer = false) {
+export function niceScale(min, max, ticks = 4, integer = false) {
   const span = max - min || max || 1;
   const raw = span / ticks;
   const mag = 10 ** Math.floor(Math.log10(raw));
